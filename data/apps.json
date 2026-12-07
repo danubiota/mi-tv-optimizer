@@ -1,0 +1,46 @@
+{
+  "apps": [
+    {
+      "id": "projectivy",
+      "name": "Projectivy Launcher",
+      "role": "launcher",
+      "packageName": "com.spocky.projengmenu",
+      "homeActivity": "com.spocky.projengmenu/.ui.home.MainActivity",
+      "description": "Launcher moderno, super leve e sem anúncios para Android TV. Permite organizar seus apps em fileiras limpas e tem suporte excelente na Mi Box e Mi Stick.",
+      "sourceType": "github",
+      "repo": "spocky/miproja1",
+      "includePrerelease": false,
+      "assetPattern": "xda.*\\.apk$|\\.apk$",
+      "homepage": "https://github.com/spocky/miproja1/releases"
+    },
+    {
+      "id": "flauncher",
+      "name": "FLauncher",
+      "role": "launcher",
+      "packageName": "me.efesser.flauncher",
+      "homeActivity": "me.efesser.flauncher/.MainActivity",
+      "description": "Launcher minimalista open-source focado em máxima leveza e zero distrações. Excelente para o Mi Stick com 1 GB de RAM.",
+      "sourceType": "gitlab",
+      "projectId": "flauncher%2Fflauncher",
+      "assetPattern": "armeabi-v7a.*\\.apk$|universal.*\\.apk$|\\.apk$",
+      "homepage": "https://gitlab.com/flauncher/flauncher/-/releases"
+    },
+    {
+      "id": "smarttube",
+      "name": "SmartTube (YouTube sem Anúncios)",
+      "role": "app",
+      "packageName": "com.teamsmart.videomanager.tv",
+      "altPackageNames": [
+        "com.liskovsoft.smarttubetv.beta",
+        "com.liskovsoft.smarttubetv2.beta"
+      ],
+      "description": "Cliente open-source de YouTube para Android TV sem anúncios, com SponsorBlock integrado e muito mais leve que o app oficial.",
+      "sourceType": "github",
+      "repo": "yuliskov/SmartTube",
+      "includePrerelease": false,
+      "preferAbi": true,
+      "assetPattern": "stable.*\\.apk$|\\.apk$",
+      "homepage": "https://github.com/yuliskov/SmartTube/releases"
+    }
+  ]
+}

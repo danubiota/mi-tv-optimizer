@@ -1,0 +1,177 @@
+{
+  "version": "1.0.0",
+  "protectedPackages": [
+    {
+      "id": "com.android.vending",
+      "name": "Google Play Store",
+      "reason": "Protegido por padrão: instalar e atualizar aplicativos"
+    },
+    {
+      "id": "com.google.android.apps.mediashell",
+      "name": "Chromecast integrado",
+      "reason": "Protegido por padrão: espelhar vídeos do celular/PC"
+    },
+    {
+      "id": "com.google.android.katniss",
+      "name": "Google Assistente / Pesquisa por Voz",
+      "reason": "Protegido por padrão: microfone do controle remoto"
+    },
+    {
+      "id": "com.google.android.gms",
+      "name": "Google Play Services",
+      "reason": "Crítico para Play Store, Chromecast e login Google"
+    },
+    {
+      "id": "com.google.android.gsf",
+      "name": "Google Services Framework",
+      "reason": "Crítico para funcionamento do Android TV"
+    },
+    {
+      "id": "com.google.android.tv.remote.service",
+      "name": "Serviço de Controle Remoto Android TV",
+      "reason": "Crítico para emparelhamento e controle remoto"
+    },
+    {
+      "id": "com.android.bluetooth",
+      "name": "Bluetooth do Sistema",
+      "reason": "Crítico para controle remoto Bluetooth da Mi Box e Mi Stick"
+    },
+    {
+      "id": "com.android.systemui",
+      "name": "Interface do Sistema",
+      "reason": "Crítico para inicialização do sistema"
+    },
+    {
+      "id": "com.android.tv.settings",
+      "name": "Configurações do Android TV",
+      "reason": "Crítico para acessar ajustes e rede"
+    },
+    {
+      "id": "com.google.android.webview",
+      "name": "Android System WebView",
+      "reason": "Crítico para telas de login e apps"
+    }
+  ],
+  "stockLaunchers": [
+    "com.google.android.tvlauncher",
+    "com.google.android.apps.tv.launcherx"
+  ],
+  "categories": [
+    {
+      "id": "xiaomi_ads",
+      "title": "Xiaomi: Anúncios, PatchWall e Serviços Ocultos",
+      "description": "Serviços em segundo plano, telemetria e canais promocionais da Xiaomi presentes na Mi Box 3, Mi Box 4 e Mi Stick.",
+      "defaultSelected": true,
+      "risk": "safe",
+      "packages": [
+        { "id": "com.mitv.tvhome.mitvplus", "name": "Mi TV+ / PatchWall+", "desc": "Serviço de canais e recomendações promocionais da Xiaomi" },
+        { "id": "com.xiaomi.mitv.advert", "name": "Motor de Anúncios Xiaomi", "desc": "Exibe banners e propagandas no sistema" },
+        { "id": "com.miui.msa.global", "name": "MIUI System Ads (MSA)", "desc": "Serviço global de anúncios da Xiaomi" },
+        { "id": "com.miui.analytics", "name": "MIUI Analytics", "desc": "Coleta de telemetria e métricas em segundo plano" },
+        { "id": "com.miui.daemon", "name": "MIUI Daemon", "desc": "Processo oculto de diagnóstico e envio de dados" },
+        { "id": "com.xiaomi.joyose", "name": "Xiaomi Joyose", "desc": "Serviço oculto em segundo plano de telemetria/tuning" },
+        { "id": "com.xiaomi.mitv.tvmanager", "name": "Xiaomi TV Manager", "desc": "Gerenciador em segundo plano da Xiaomi" },
+        { "id": "com.xiaomi.mitv.updateservice", "name": "Atualizador de Apps Xiaomi", "desc": "Verifica e instala apps promocionais em segundo plano" },
+        { "id": "com.xiaomi.discover", "name": "Xiaomi Discover", "desc": "Atualizador silencioso de componentes Xiaomi" },
+        { "id": "com.xiaomi.mipicks", "name": "Mi Picks / GetApps", "desc": "Sugestões de aplicativos patrocinados" },
+        { "id": "com.xiaomi.mitv.appstore", "name": "Xiaomi App Store", "desc": "Loja paralela desnecessária com a Play Store ativa" },
+        { "id": "com.xiaomi.mitv.shop", "name": "Mi Shop", "desc": "App promocional de loja Xiaomi" },
+        { "id": "com.xiaomi.mitv.payment", "name": "Xiaomi Payment", "desc": "Serviço de pagamentos da loja Xiaomi" },
+        { "id": "com.xiaomi.mitv.handbook", "name": "Manual Eletrônico Xiaomi", "desc": "Manual pré-instalado" },
+        { "id": "com.xiaomi.mitv.smartshare", "name": "Xiaomi SmartShare", "desc": "Compartilhamento legado (redundante com Chromecast)" },
+        { "id": "com.xiaomi.mitv.screensaver", "name": "Protetor de Tela Xiaomi", "desc": "Slideshow promocional em segundo plano" },
+        { "id": "com.xiaomi.mibox.gamecenter", "name": "Xiaomi Game Center", "desc": "Central de jogos promocional" },
+        { "id": "com.xiaomi.gamecenter.sdk.service", "name": "Game Center SDK", "desc": "Serviço em segundo plano do Game Center" },
+        { "id": "com.xiaomi.mibox.lockscreen", "name": "Tela de Bloqueio Xiaomi", "desc": "Serviço de banners em modo espera" },
+        { "id": "com.xiaomi.oversea.ecom", "name": "Xiaomi E-Commerce", "desc": "Serviços promocionais globais" },
+        { "id": "com.mitv.care", "name": "Xiaomi Care", "desc": "Serviço de suporte e diagnóstico em segundo plano" },
+        { "id": "com.mitv.gallery", "name": "Galeria Xiaomi", "desc": "Galeria pré-instalada pouco utilizada" },
+        { "id": "com.mitv.alarmcenter", "name": "Central de Alarmes Xiaomi", "desc": "Notificações e agendamentos internos Xiaomi" },
+        { "id": "com.mitv.videoplayer", "name": "Player Legado Xiaomi", "desc": "Reprodutor de vídeo legado" },
+        { "id": "com.xiaomi.mitv.mediaexplorer", "name": "Media Explorer Xiaomi", "desc": "Explorador de mídia pré-instalado" },
+        { "id": "com.duokan.airkan.tvbox", "name": "Duokan AirKan", "desc": "Serviço legado de transmissão Xiaomi (Mi Box 3)" },
+        { "id": "com.xiaomi.account", "name": "Conta Xiaomi", "desc": "Autenticação de conta Mi em segundo plano" },
+        { "id": "mitv.service", "name": "MiTV Service", "desc": "Serviço interno legado da Mi Box" }
+      ]
+    },
+    {
+      "id": "androidtv_ads",
+      "title": "Android TV: Recomendações, Telemetria e Serviços Ocultos",
+      "description": "Remove fileiras patrocinadas, coleta de diagnóstico e sincronizações de celular que não fazem sentido na TV.",
+      "defaultSelected": true,
+      "risk": "safe",
+      "packages": [
+        { "id": "com.google.android.tvrecommendations", "name": "Android TV Recommendations", "desc": "Gera banners, anúncios e recomendações na tela inicial" },
+        { "id": "com.google.android.partnersetup", "name": "Google Partner Setup", "desc": "Configuração de parceiros e promoções de fabricante" },
+        { "id": "com.google.android.feedback", "name": "Google Feedback", "desc": "Envio automático de relatórios de erro e uso" },
+        { "id": "com.google.android.tv.bugreportsender", "name": "Bug Report Sender", "desc": "Coleta de logs de diagnóstico em segundo plano" },
+        { "id": "com.google.android.onetimeinitializer", "name": "One Time Initializer", "desc": "Assistente inicial já concluído" },
+        { "id": "com.google.android.tungsten.setupwraith", "name": "Setup Wraith", "desc": "Assistente de primeira configuração da TV" },
+        { "id": "com.google.android.gms.location.history", "name": "Histórico de Localização", "desc": "Rastreamento de localização inútil em TV fixa" },
+        { "id": "com.google.android.syncadapters.calendar", "name": "Sync de Agenda Google", "desc": "Sincroniza calendário em segundo plano na TV" },
+        { "id": "com.google.android.syncadapters.contacts", "name": "Sync de Contatos Google", "desc": "Sincroniza agenda telefônica na TV" },
+        { "id": "com.android.providers.calendar", "name": "Provedor de Calendário", "desc": "Banco de dados de agenda em segundo plano" },
+        { "id": "com.android.providers.contacts", "name": "Provedor de Contatos", "desc": "Banco de dados de contatos em segundo plano" },
+        { "id": "com.android.calllogbackup", "name": "Backup de Chamadas", "desc": "Serviço herdado de smartphones, sem uso na TV" },
+        { "id": "com.android.printspooler", "name": "Spooler de Impressão", "desc": "Serviço de impressoras em segundo plano" },
+        { "id": "com.android.bips", "name": "Serviço de Impressão Integrado", "desc": "Driver genérico de impressoras na rede" },
+        { "id": "com.android.traceur", "name": "System Tracing", "desc": "Ferramenta interna de rastreamento de desenvolvedor" },
+        { "id": "com.android.bookmarkprovider", "name": "Provedor de Favoritos", "desc": "Armazenamento legado de favoritos" },
+        { "id": "com.android.egg", "name": "Android Easter Egg", "desc": "Animação oculta do sistema" }
+      ]
+    },
+    {
+      "id": "google_bloat",
+      "title": "Google: Apps Pesados e Protetores de Tela Extras",
+      "description": "Desativa apps antigos ou pesados do Google que consomem RAM no Mi Stick e na Mi Box 3/4.",
+      "defaultSelected": true,
+      "risk": "safe",
+      "packages": [
+        { "id": "com.google.android.videos", "name": "Google Play Filmes / TV", "desc": "Serviço pesado de catálogo e recomendações" },
+        { "id": "com.google.android.music", "name": "Google Play Música", "desc": "App descontinuado que ainda roda em Androids antigos" },
+        { "id": "com.google.android.play.games", "name": "Google Play Games", "desc": "Serviço de jogos em segundo plano (consome RAM)" },
+        { "id": "com.google.android.youtube.tvmusic", "name": "YouTube Music", "desc": "App separado do YouTube Music" },
+        { "id": "com.google.android.backdrop", "name": "Backdrop / Modo Ambiente", "desc": "Baixa fotos em alta resolução para protetor de tela" },
+        { "id": "com.google.android.apps.tv.dreamx", "name": "DreamX (Modo Ambiente)", "desc": "Protetor de tela pesado com notícias e recomendações" },
+        { "id": "com.android.dreams.basic", "name": "Protetores de Tela Básicos", "desc": "Animações de descanso de tela" },
+        { "id": "com.google.android.marvin.talkback", "name": "TalkBack (Acessibilidade)", "desc": "Leitor de tela; mantenha ativo se precisar de narração" },
+        { "id": "com.google.android.tts", "name": "Google Conversão de Texto em Voz", "desc": "Sintetizador de voz em segundo plano" },
+        { "id": "com.google.android.tv", "name": "Live Channels (Canais ao Vivo)", "desc": "App de canais ao vivo pouco usado" }
+      ]
+    },
+    {
+      "id": "promo_bloat",
+      "title": "Apps Promocionais de Fábrica",
+      "description": "Aplicativos pré-instalados por parcerias comerciais em diversos lotes da Mi Box e Mi Stick.",
+      "defaultSelected": true,
+      "risk": "safe",
+      "packages": [
+        { "id": "com.redbull.rbtv", "name": "Red Bull TV", "desc": "Pré-instalado de fábrica na Mi Box" },
+        { "id": "com.vudu.air.DownloaderTablet", "name": "Vudu", "desc": "Serviço promocional norte-americano" },
+        { "id": "com.sling", "name": "Sling TV", "desc": "Serviço promocional norte-americano" },
+        { "id": "com.cbs.ott", "name": "CBS / Paramount Stub", "desc": "App promocional pré-instalado" },
+        { "id": "com.hulu.livingroomplus", "name": "Hulu", "desc": "Serviço norte-americano pré-instalado" },
+        { "id": "com.tubitv", "name": "Tubi TV", "desc": "App promocional com anúncios" },
+        { "id": "tv.pluto.android", "name": "Pluto TV (Pré-instalado)", "desc": "App de canais gratuitos com anúncios" },
+        { "id": "com.pandora.android.atv", "name": "Pandora", "desc": "Serviço de rádio norte-americano" },
+        { "id": "com.haystack.android", "name": "Haystack News", "desc": "App de notícias pré-instalado" },
+        { "id": "com.espn.score_center", "name": "ESPN Stub", "desc": "App promocional pré-instalado" }
+      ]
+    },
+    {
+      "id": "preinstalled_streaming",
+      "title": "Streamings Pré-instalados (Opcional)",
+      "description": "Desmarcado por padrão para evitar surpresas. Marque os que você não utiliza (ex.: desative o YouTube oficial se for usar o SmartTube).",
+      "defaultSelected": false,
+      "risk": "optional",
+      "packages": [
+        { "id": "com.google.android.youtube.tv", "name": "YouTube Oficial", "desc": "Substituível pelo SmartTube (sem anúncios)" },
+        { "id": "com.netflix.ninja", "name": "Netflix", "desc": "Cliente Netflix pré-instalado" },
+        { "id": "com.amazon.amazonvideo.livingroom", "name": "Amazon Prime Video", "desc": "Cliente Prime Video pré-instalado" },
+        { "id": "com.disney.disneyplus", "name": "Disney+", "desc": "Cliente Disney+ pré-instalado" },
+        { "id": "com.spotify.tv.android", "name": "Spotify TV", "desc": "Cliente Spotify pré-instalado" },
+        { "id": "com.apple.atve.androidtv.appletv", "name": "Apple TV", "desc": "Cliente Apple TV pré-instalado" }
+      ]
+    }
+  ]
+}

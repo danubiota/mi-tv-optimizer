@@ -1,0 +1,12 @@
+# Binarios baixados em tempo de execucao (ADB oficial do Google e APKs)
+tools/
+downloads/
+
+# Dados locais e privados dos seus aparelhos (IPs e backups)
+backups/
+data/devices.json
+
+# Arquivos temporarios do Windows
+Thumbs.db
+desktop.ini
+*.log

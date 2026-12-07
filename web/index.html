@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi TV Optimizer — Painel Local Android TV</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">Mi</div>
+      <div>
+        <h1>Mi TV Optimizer</h1>
+        <p>Otimização segura e reversível via rede para Mi Box 3, Mi Box 4 e Mi Stick</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <div id="adbStatusPill" class="pill warn">
+        <span class="dot"></span>
+        <span id="adbStatusText">Verificando ADB...</span>
+      </div>
+      <button id="btnInstallAdb" class="btn btn-primary hidden" onclick="installAdb()">
+        Instalar ADB Oficial (Google)
+      </button>
+      <button class="btn" onclick="openGuideModal()">Guia ADB (1ª vez)</button>
+    </div>
+  </header>
+
+  <main class="app-layout">
+    <!-- Left Sidebar: Network & Devices -->
+    <aside class="sidebar">
+      <section class="card">
+        <div class="card-title">
+          <span>Descobrir na Rede Wi-Fi</span>
+          <span class="badge blue">Porta 5555</span>
+        </div>
+        <p class="muted">Escaneia sua rede local em ~2 segundos procurando aparelhos com Depuração ADB ativa.</p>
+        <div class="row mt-12">
+          <input id="scanPrefix" class="input" placeholder="Ex.: 192.168.1 (auto)" />
+          <button id="btnScan" class="btn btn-primary" onclick="scanNetwork()">Escanear</button>
+        </div>
+        <div id="scanResults" class="scan-results"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-title">
+          <span>Adicionar Aparelho por IP</span>
+        </div>
+        <div class="input-group">
+          <label for="devName">Apelido (ex.: Sala - Mi Box 4)</label>
+          <input id="devName" class="input" placeholder="Sala - Mi Box 4" />
+        </div>
+        <div class="row">
+          <div class="input-group" style="flex: 1;">
+            <label for="devIp">Endereço IP na TV</label>
+            <input id="devIp" class="input" placeholder="192.168.1.50" />
+          </div>
+          <div class="input-group" style="width: 84px;">
+            <label for="devPort">Porta</label>
+            <input id="devPort" class="input" value="5555" />
+          </div>
+        </div>
+        <button class="btn btn-primary" style="width: 100%;" onclick="addAndConnectManual()">
+          Salvar e Conectar
+        </button>
+      </section>
+
+      <section class="card">
+        <div class="card-title">
+          <span>Meus Aparelhos Salvos</span>
+          <span id="savedCountBadge" class="badge">0</span>
+        </div>
+        <div id="deviceList" class="device-list">
+          <p class="muted">Nenhum aparelho salvo ainda. Use o scanner acima ou informe o IP de uma Mi Box / Mi Stick.</p>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Main Content Area -->
+    <section class="main-area">
+      <div id="globalAlert" class="alert alert-info hidden"></div>
+
+      <!-- Welcome / Empty State -->
+      <div id="emptyPanel" class="card empty-state">
+        <h2>Conecte sua Mi Box 3, Mi Box 4 ou Mi Stick</h2>
+        <p>
+          Ative a <strong>Depuração ADB</strong> uma única vez no aparelho (clique em <em>Guia ADB (1ª vez)</em> no topo se precisar do passo a passo),
+          depois escaneie sua rede ou adicione o IP ao lado para otimizar tudo diretamente daqui.
+        </p>
+        <div class="row-wrap" style="justify-content: center;">
+          <button class="btn btn-primary btn-lg" onclick="openGuideModal()">Ver Passo a Passo (1ª vez na TV)</button>
+          <button class="btn btn-lg" onclick="scanNetwork()">Escanear Rede Agora</button>
+        </div>
+      </div>
+
+      <!-- Active Device Panel -->
+      <div id="deviceWorkspace" class="hidden">
+        <!-- Hero Card -->
+        <div class="card">
+          <div class="row-wrap" style="justify-content: space-between;">
+            <div>
+              <div class="row-wrap">
+                <h2 id="heroTitle" style="font-size: 19px;">Xiaomi Mi Box</h2>
+                <span id="heroAndroidBadge" class="badge blue">Android</span>
+                <span id="heroSerialBadge" class="badge">IP:5555</span>
+              </div>
+              <p id="heroSub" class="muted mt-8"></p>
+            </div>
+            <div class="row-wrap">
+              <button class="btn btn-sm" onclick="inspectActiveDevice()">Atualizar Dados</button>
+              <button class="btn btn-sm btn-danger" onclick="rebootActiveDevice()">Reiniciar TV</button>
+            </div>
+          </div>
+
+          <div class="hero-grid">
+            <div class="stat-box">
+              <div class="stat-label">Memória RAM</div>
+              <div id="statRam" class="stat-value">-</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Armazenamento</div>
+              <div id="statStorage" class="stat-value">-</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Animações</div>
+              <div id="statAnim" class="stat-value">-</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">DNS Privado</div>
+              <div id="statDns" class="stat-value">-</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Pacotes Desativados</div>
+              <div id="statDisabled" class="stat-value">-</div>
+            </div>
+          </div>
+
+          <div class="shield-bar">
+            <span>
+              <strong>Modo Seguro 100% Reversível:</strong> backup automático antes de qualquer alteração.
+            </span>
+            <div class="row-wrap">
+              <span class="badge green">Play Store Protegida</span>
+              <span class="badge green">Chromecast Protegido</span>
+              <span class="badge green">Voz / Assistente Protegido</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabs Card -->
+        <div class="card">
+          <div class="tabs">
+            <button class="tab-btn active" data-tab="optimize" onclick="switchTab('optimize')">1. Otimização & Debloat</button>
+            <button class="tab-btn" data-tab="launcher" onclick="switchTab('launcher')">2. Launcher & Apps sem Anúncios</button>
+            <button class="tab-btn" data-tab="packages" onclick="switchTab('packages')">3. Todos os Pacotes</button>
+            <button class="tab-btn" data-tab="backups" onclick="switchTab('backups')">4. Backups & Restaurar Tudo</button>
+          </div>
+
+          <!-- TAB 1: Optimize & Debloat -->
+          <div id="tab-optimize" class="tab-pane active mt-16">
+            <div class="row-wrap" style="justify-content: space-between; margin-bottom: 12px;">
+              <div>
+                <h3 style="font-size: 15px;">Pacotes encontrados neste aparelho</h3>
+                <p class="muted">Apenas itens realmente instalados nesta TV aparecem abaixo. Desativar via <code>pm disable-user</code> é 100% reversível.</p>
+              </div>
+              <div class="row-wrap">
+                <button class="btn btn-sm" onclick="selectRecommendedDebloat()">Marcar Recomendados</button>
+                <button class="btn btn-sm" onclick="clearDebloatSelection()">Desmarcar Todos</button>
+              </div>
+            </div>
+
+            <div id="debloatCategories"></div>
+
+            <h3 style="font-size: 15px; margin-top: 20px;">Otimizações Extras de Sistema</h3>
+            <div class="opt-grid">
+              <div class="opt-card">
+                <label class="opt-card-head">
+                  <input type="checkbox" id="optAnimEnabled" checked />
+                  <span>Acelerar Animações da Interface</span>
+                </label>
+                <p>Reduz o tempo das transições de janela e menus. Faz enorme diferença na fluidez do Mi Stick e Mi Box 3.</p>
+                <select id="optAnimScale" class="select">
+                  <option value="0.5" selected>0.5x — Rápido e suave (Recomendado)</option>
+                  <option value="0.25">0.25x — Ultra rápido</option>
+                  <option value="0">0x — Desativar animações (máxima agilidade)</option>
+                  <option value="1">1.0x — Padrão de fábrica</option>
+                </select>
+              </div>
+
+              <div class="opt-card">
+                <label class="opt-card-head">
+                  <input type="checkbox" id="optDnsEnabled" checked />
+                  <span>DNS Privado Bloqueador de Anúncios</span>
+                </label>
+                <p id="dnsCompatNote">Bloqueia domínios de anúncios e telemetria no sistema (Android 9+).</p>
+                <input id="optDnsHost" class="input" value="dns.adguard-dns.com" />
+              </div>
+
+              <div class="opt-card">
+                <label class="opt-card-head">
+                  <input type="checkbox" id="optTrimCaches" checked />
+                  <span>Limpar Cache + Privacidade</span>
+                </label>
+                <p>Executa limpeza segura de caches (<code>pm trim-caches</code>) e desativa envio de relatórios de erro e varreduras Wi-Fi/BLE em segundo plano.</p>
+                <label class="row" style="font-size: 12.5px; cursor: pointer;">
+                  <input type="checkbox" id="optDisableTelemetry" checked style="accent-color: var(--accent);" />
+                  <span>Desativar telemetria/varredura oculta</span>
+                </label>
+              </div>
+
+              <div class="opt-card">
+                <label class="opt-card-head">
+                  <input type="checkbox" id="optLimitBg" checked />
+                  <span>Limitar Processos em Segundo Plano</span>
+                </label>
+                <p>Mantém menos apps congelados na memória RAM ao mesmo tempo (ideal para 1 GB / 2 GB de RAM).</p>
+                <select id="optMaxCached" class="select">
+                  <option value="3">Até 3 processos (ideal para Mi Stick 1 GB)</option>
+                  <option value="4" selected>Até 4 processos (equilibrado — Mi Box 3/4)</option>
+                  <option value="6">Até 6 processos (conservador)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row-wrap mt-16" style="justify-content: space-between; padding-top: 14px; border-top: 1px solid var(--border);">
+              <div id="applySummary" class="muted">Pronto para aplicar otimizações com backup automático.</div>
+              <button id="btnApplyAll" class="btn btn-primary btn-lg" onclick="applyOptimizations()">
+                Salvar Backup e Aplicar Otimizações
+              </button>
+            </div>
+          </div>
+
+          <!-- TAB 2: Launcher & Ad-Free Apps -->
+          <div id="tab-launcher" class="tab-pane mt-16">
+            <h3 style="font-size: 15px; margin-bottom: 6px;">Apps Oficiais Sem Anúncios (Download + Instalação via ADB)</h3>
+            <p class="muted" style="margin-bottom: 14px;">Baixados diretamente dos repositórios oficiais no GitHub/GitLab e instalados automaticamente na arquitetura correta do aparelho.</p>
+            <div id="appsGrid" class="apps-grid"></div>
+
+            <div class="launcher-box">
+              <div class="row-wrap" style="justify-content: space-between;">
+                <div>
+                  <h3 style="font-size: 15px;">Gerenciador Seguro da Tela Inicial (Launcher)</h3>
+                  <p class="muted mt-8">
+                    A trava de segurança só libera a desativação do launcher padrão (cheio de anúncios) depois que o <strong>Projectivy Launcher</strong> ou o <strong>FLauncher</strong> estiver instalado e ativo neste aparelho.
+                  </p>
+                </div>
+                <span id="stockLauncherBadge" class="badge">-</span>
+              </div>
+
+              <div class="row-wrap mt-12">
+                <select id="altLauncherSelect" class="select" style="max-width: 280px;"></select>
+                <button id="btnActivateLauncher" class="btn btn-primary" onclick="activateAltLauncher(true)">
+                  Ativar Novo Launcher e Desativar Padrão
+                </button>
+                <button id="btnActivateLauncherKeep" class="btn" onclick="activateAltLauncher(false)">
+                  Apenas Abrir/Definir Novo Launcher
+                </button>
+                <button class="btn btn-success" onclick="restoreStockLauncher()">
+                  Restaurar Launcher Padrão
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: All Packages -->
+          <div id="tab-packages" class="tab-pane mt-16">
+            <div class="row-wrap" style="justify-content: space-between;">
+              <input id="pkgSearchInput" class="input" style="max-width: 340px;" placeholder="Filtrar por nome do pacote (ex.: xiaomi, mitv, google)..." oninput="renderAllPackages()" />
+              <div class="row-wrap">
+                <select id="pkgFilterMode" class="select" style="width: 190px;" onchange="renderAllPackages()">
+                  <option value="all">Todos os pacotes</option>
+                  <option value="enabled">Somente Ativos</option>
+                  <option value="disabled">Somente Desativados</option>
+                  <option value="xiaomi">Xiaomi / MiTV / MIUI</option>
+                </select>
+                <span id="pkgCountLabel" class="badge">0 pacotes</span>
+              </div>
+            </div>
+            <div id="allPackagesList" class="all-pkg-table"></div>
+          </div>
+
+          <!-- TAB 4: Backups & Restore -->
+          <div id="tab-backups" class="tab-pane mt-16">
+            <div class="row-wrap" style="justify-content: space-between; margin-bottom: 12px;">
+              <div>
+                <h3 style="font-size: 15px;">Backups Salvos deste Aparelho</h3>
+                <p class="muted">Restaura todos os pacotes reativando-os via <code>pm enable</code> e volta animações, DNS Privado e ajustes de memória ao estado salvo.</p>
+              </div>
+            </div>
+            <div id="backupsList"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Execution Log -->
+      <section class="card">
+        <div class="card-title">
+          <span>Log de Execução em Tempo Real</span>
+          <button class="btn btn-sm" onclick="clearLogs()">Limpar Log</button>
+        </div>
+        <div id="logBox" class="log-box">
+          <div class="log-line">
+            <span class="log-tag log-info">[INFO]</span>
+            <span>Painel pronto. Conecte-se a uma Mi Box ou Mi Stick para começar.</span>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- First-time ADB Guide Modal -->
+  <div id="guideModal" class="modal-backdrop" onclick="if(event.target===this) closeGuideModal()">
+    <div class="modal">
+      <div class="row" style="justify-content: space-between; margin-bottom: 12px;">
+        <h2>Guia Rápido: Ativar ADB na Mi Box 3 / Mi Box 4 / Mi Stick (1ª vez)</h2>
+        <button class="btn btn-sm" onclick="closeGuideModal()">Fechar</button>
+      </div>
+      <p class="muted" style="margin-bottom: 14px;">
+        Você só precisa fazer isso <strong>uma única vez</strong> em cada aparelho para autorizar este computador na rede local.
+      </p>
+
+      <div class="guide-step">
+        <div class="step-num">1</div>
+        <div>
+          <strong>Ativar Opções do Desenvolvedor</strong>
+          <p class="muted">Na TV, abra <em>Configurações &gt; Preferências do dispositivo &gt; Sobre</em> (ou <em>Sistema &gt; Sobre</em>). Desça até <strong>Versão (Build)</strong> e aperte o botão OK do controle <strong>7 vezes seguidas</strong> até aparecer "Você agora é um desenvolvedor".</p>
+        </div>
+      </div>
+
+      <div class="guide-step">
+        <div class="step-num">2</div>
+        <div>
+          <strong>Ativar Depuração USB / Rede (ADB)</strong>
+          <p class="muted">Volte uma tela, entre em <em>Opções do desenvolvedor</em> e ative <strong>Depuração USB</strong> (e <strong>Depuração pela rede / Sem fio</strong>, se aparecer no seu modelo). Na maioria das Mi Box / Mi Stick, ativar Depuração USB já libera a porta 5555 no Wi-Fi.</p>
+        </div>
+      </div>
+
+      <div class="guide-step">
+        <div class="step-num">3</div>
+        <div>
+          <strong>Ver o IP da TV (ou usar o Scanner)</strong>
+          <p class="muted">Você pode clicar em <strong>Escanear</strong> aqui no painel para achar automaticamente, ou consultar o IP na TV em <em>Configurações &gt; Rede e Internet &gt; (sua rede Wi-Fi)</em>.</p>
+        </div>
+      </div>
+
+      <div class="guide-step">
+        <div class="step-num">4</div>
+        <div>
+          <strong>Aceitar o aviso na tela da TV</strong>
+          <p class="muted">Ao clicar em <strong>Conectar</strong> pela primeira vez aqui no PC, vai aparecer um pop-up na TV perguntando <em>"Permitir depuração USB?"</em>. Marque <strong>"Sempre permitir a partir deste computador"</strong> e clique em <strong>OK</strong>. Pronto! Depois disso você controla tudo daqui.</p>
+        </div>
+      </div>
+
+      <div style="text-align: right; margin-top: 14px;">
+        <button class="btn btn-primary" onclick="closeGuideModal()">Entendi, vamos lá</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
